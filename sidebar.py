@@ -10,8 +10,17 @@ ENV_NAMES = {
 }
 
 
+def get_env_or_secret(var_name: str) -> str:
+    try:
+        if var_name in st.secrets:
+            return str(st.secrets[var_name]).strip()
+    except Exception:
+        pass
+    return (os.getenv(var_name, "") or "").strip()
+
+
 def key_inputs():
-    defaults = {k: (os.getenv(v, "") or "").strip() for k, v in ENV_NAMES.items()}
+    defaults = {k: get_env_or_secret(v) for k, v in ENV_NAMES.items()}
     with st.expander("API keys", expanded=not any(defaults.values())):
         return {
             "mistral": st.text_input("Mistral key", type="password", value=defaults["mistral"]).strip(),
