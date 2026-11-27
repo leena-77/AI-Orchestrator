@@ -38,8 +38,6 @@ if not registry.ready:
 
 with models_slot:
     st.markdown(models_html(registry), unsafe_allow_html=True)
-with tools_slot:
-    tools_panel(registry)
 
 user_input = st.chat_input("Enter your task...")
 

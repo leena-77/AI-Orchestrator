@@ -257,7 +257,9 @@ iframe[srcdoc] {
 
 /* Hide clutter so left pane is ONLY the clean list of models */
 div[data-testid="column"]:nth-child(1) [data-testid="stExpander"],
-div[data-testid="column"]:nth-child(1) .stButton {
+div[data-testid="stColumn"]:nth-child(1) [data-testid="stExpander"],
+div[data-testid="column"]:nth-child(1) .stButton,
+div[data-testid="stColumn"]:nth-child(1) .stButton {
     display: none !important;
 }
 

@@ -21,7 +21,9 @@ def get_env_or_secret(var_name: str) -> str:
 
 def key_inputs():
     defaults = {k: get_env_or_secret(v) for k, v in ENV_NAMES.items()}
-    with st.expander("API keys", expanded=not any(defaults.values())):
+    if any(defaults.values()):
+        return defaults
+    with st.expander("API keys", expanded=True):
         return {
             "mistral": st.text_input("Mistral key", type="password", value=defaults["mistral"]).strip(),
             "openrouter": st.text_input("OpenRouter key (optional)", type="password", value=defaults["openrouter"]).strip(),
