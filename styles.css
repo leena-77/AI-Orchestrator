@@ -1,0 +1,697 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   FROSTED GLASS-NEUMORPHISM (Silk Sky Gradient & Specular Glass Refractions)
+   ========================================================================== */
+
+:root {
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    
+    --accent-blue: #0284c7;
+    --accent-cyan: #06b6d4;
+    --accent-green: #10b981;
+    
+    --glass-card: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.30) 100%);
+    --bevel-top: rgba(255, 255, 255, 0.95);
+    --bevel-left: rgba(255, 255, 255, 0.80);
+    --bevel-soft: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Background: Merge of Images 4, 5, 6 (Richer Deep Pearlescent Liquid Silk) ---------- */
+.stApp {
+    isolation: isolate;
+    font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    background:
+        radial-gradient(ellipse 90% 70% at 85% 15%, rgba(253, 230, 138, 0.28), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(199, 210, 254, 0.35), transparent 55%),
+        radial-gradient(circle 650px at 72% 82%, rgba(56, 189, 248, 0.40), transparent 60%),
+        radial-gradient(ellipse 90% 75% at 25% 85%, rgba(251, 146, 60, 0.20), transparent 55%),
+        radial-gradient(circle 700px at 50% 45%, rgba(125, 211, 252, 0.35), transparent 65%),
+        linear-gradient(135deg, #0ea5e9 0%, #0284c7 25%, #0369a1 55%, #1d4ed8 80%, #312e81 100%);
+    background-attachment: fixed;
+}
+
+/* Iridescent silk ripple overlay */
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 65% 55% at 20% 50%, rgba(255, 255, 255, 0.25), transparent 60%),
+        radial-gradient(circle 480px at 80% 30%, rgba(254, 240, 138, 0.18), transparent 50%),
+        radial-gradient(circle 520px at 50% 90%, rgba(165, 180, 252, 0.25), transparent 55%);
+}
+.stApp::after { display: none !important; }
+
+.stApp, .stApp p, .stApp li, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+    color: var(--text-primary);
+}
+
+/* Streamlit chrome cleanup */
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] { display: none; }
+#MainMenu, footer { visibility: hidden; }
+[data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none; }
+
+/* Prevent Streamlit from dimming/fading the screen when running */
+[data-test-script-state="running"],
+.stApp[data-test-script-state="running"],
+[data-testid="stAppViewContainer"][data-test-script-state="running"],
+.stApp[data-test-script-state="running"] > .main,
+[data-test-script-state="running"] .block-container,
+[data-test-script-state="running"] [data-testid="stMainBlockContainer"],
+[data-test-script-state="running"] [data-testid="stChatMessage"],
+[data-test-script-state="running"] [data-testid="column"] {
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+}
+
+/* Sleek Neumorphic Spinner / Status */
+[data-testid="stSpinner"] {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.70) !important;
+    border-radius: 16px !important;
+    padding: 10px 18px !important;
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 8px 0 !important;
+    box-shadow: 0 4px 14px rgba(8, 47, 73, 0.08) !important;
+}
+[data-testid="stSpinner"] > div {
+    border-color: #0284c7 transparent #0284c7 transparent !important;
+}
+
+/* ==========================================================================
+   CLEAN RESPONSIVE WORKSPACE (Full Width App Canvas + Sticky Sidebar)
+   ========================================================================== */
+
+/* Completely lock outer viewport so the window never scrolls */
+html, body, .stApp {
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+.stApp [data-testid="stAppViewContainer"] {
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 100vh !important;
+}
+
+.stApp section.main {
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 100vh !important;
+}
+
+/* Main app container fills available height down to input bar */
+.stApp [data-testid="stAppViewBlockContainer"],
+.stApp .block-container,
+[data-testid="stAppViewBlockContainer"],
+.block-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 1.2rem 2.2rem 0 2.2rem !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    height: calc(100vh - 1.2rem) !important;
+    max-height: calc(100vh - 1.2rem) !important;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlock"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Custom sleek frosted scrollbar across the app */
+* {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(2, 132, 199, 0.50) rgba(15, 23, 42, 0.04) !important;
+}
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.03) !important;
+    border-radius: 999px !important;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.65) 0%, rgba(3, 105, 161, 0.75) 100%) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 1px 4px rgba(2, 132, 199, 0.30) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+}
+
+/* Eliminate empty/style element space */
+[data-testid="stElementContainer"]:has(style),
+[data-testid="stElementContainer"]:empty,
+.block-container > div[data-testid="stElementContainer"]:first-child {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Horizontal block container for the 2 columns */
+[data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1.8rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: flex-start !important;
+    height: auto !important;
+}
+
+/* ---------- Left Sidebar: Fixed Width, Full Length Down to Input Bar Bottom ---------- */
+div[data-testid="column"]:nth-child(1),
+div[data-testid="stColumn"]:nth-child(1),
+div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(1),
+div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(1) {
+    flex: 0 0 320px !important;
+    width: 320px !important;
+    max-width: 320px !important;
+    min-width: 300px !important;
+    height: calc(100vh - 2.4rem) !important;
+    max-height: calc(100vh - 2.4rem) !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+    backdrop-filter: blur(32px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+    border-radius: 24px !important;
+    padding: 1.8rem 1.4rem !important;
+    box-shadow: 0 10px 30px rgba(8, 47, 73, 0.10) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+div[data-testid="column"]:nth-child(1)::after,
+div[data-testid="stColumn"]:nth-child(1)::after,
+div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(1)::after {
+    display: none !important;
+}
+
+/* ---------- Right Chat Pane: Full-Width, Matching Full-Screen Length, INTERNAL SCROLL ONLY ---------- */
+div[data-testid="column"]:nth-child(2),
+div[data-testid="stColumn"]:nth-child(2),
+div[data-testid="stHorizontalBlock"] > div[data-testid="column"]:nth-child(2),
+div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2) {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: calc(100vh - 7.5rem) !important;
+    max-height: calc(100vh - 7.5rem) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(32px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 24px !important;
+    padding: 1.8rem 2.2rem 2.2rem 2.2rem !important;
+    box-shadow: 0 10px 30px rgba(8, 47, 73, 0.10) !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth !important;
+}
+
+/* Clean borders on containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Hide helper iframes from DOM flow */
+iframe[title="streamlit.components.v1.components.html"],
+iframe[srcdoc] {
+    position: absolute !important;
+    height: 0 !important;
+    width: 0 !important;
+    border: none !important;
+    pointer-events: none !important;
+}
+
+/* Hide clutter so left pane is ONLY the clean list of models */
+div[data-testid="column"]:nth-child(1) [data-testid="stExpander"],
+div[data-testid="column"]:nth-child(1) .stButton {
+    display: none !important;
+}
+
+.pane-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 1.2rem 0;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+.section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 1.5rem 0 0.5rem 0;
+    font-weight: 700;
+}
+
+/* Tactile Model Items */
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem 0.85rem;
+    margin: 0.4rem 0;
+    border-radius: 18px;
+    border: 1px solid transparent;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact:hover {
+    background: rgba(255, 255, 255, 0.40);
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.80);
+    transform: translateY(-1px);
+}
+
+/* Translucent Frosted Neumorphic Planner Card */
+.contact.planner {
+    background: rgba(255, 255, 255, 0.50);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 16px;
+    box-shadow:
+        4px 6px 14px rgba(8, 47, 73, 0.06),
+        -3px -3px 10px rgba(255, 255, 255, 0.45),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.75),
+        inset -1px -1px 3px rgba(8, 47, 73, 0.03);
+}
+
+/* Glossy 3D Avatars */
+.avatar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #ffffff;
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.16),
+        inset 0 2px 2px rgba(255, 255, 255, 0.40);
+}
+.avatar.mistral    { background: linear-gradient(135deg, #f97316, #ef4444); }
+.avatar.openrouter { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+.avatar.gemini     { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+
+.c-text { min-width: 0; flex: 1; }
+.c-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.c-model {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #0369a1;
+    margin: 1px 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.c-sub {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Soft Neumorphic Pill Badges */
+.tag {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    box-shadow: 0 1px 3px rgba(4, 120, 87, 0.10);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+}
+
+.section-label,
+.recent {
+    display: none !important;
+}
+
+/* ---------- Right Pane: Sticky Header & Canvas ---------- */
+.chat-head {
+    display: flex !important;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0 0 1rem 0;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    position: sticky !important;
+    top: -1.8rem !important;
+    z-index: 10 !important;
+    background: rgba(255, 255, 255, 0.35) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    margin: -1.8rem -2.2rem 1.2rem -2.2rem !important;
+    padding: 1.2rem 2.2rem 1rem 2.2rem !important;
+    border-top-left-radius: 24px !important;
+    border-top-right-radius: 24px !important;
+}
+.chat-head .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+.chat-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+.chat-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 8rem 1.8rem;
+    font-size: 1rem;
+    margin: auto 0;
+}
+.empty b {
+    color: var(--text-primary);
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+/* ---------- Chat Messages: Frosted Neumorphic Bubbles ---------- */
+[data-testid="stChatMessage"] [data-testid^="chatAvatarIcon"],
+[data-testid="stChatMessage"] > div:first-child {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Assistant response: Translucent frosted card expanding to full chat width */
+[data-testid="stChatMessage"]:not(:has([data-testid="chatAvatarIcon-user"])) {
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.70) !important;
+    border-radius: 20px 20px 20px 4px !important;
+    padding: 1.5rem 2rem !important;
+    margin: 0.8rem 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+
+/* User query: Right-aligned compact bubble hugging the text cleanly */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(3, 105, 161, 0.95) 100%) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-radius: 18px 18px 4px 18px !important;
+    width: fit-content !important;
+    max-width: min(720px, 75%) !important;
+    min-width: 0 !important;
+    margin: 0.5rem 0 0.5rem auto !important;
+    padding: 0.6rem 1.3rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow:
+        0 6px 18px rgba(2, 132, 199, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.40) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Eliminate all extra Streamlit inner padding/margins inside user bubble */
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"],
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stElementContainer"],
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stMarkdownContainer"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: fit-content !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) p,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) span,
+[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) li {
+    color: #ffffff !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+}
+
+/* ---------- Plan Cards: Neumorphic Inset Slots ---------- */
+.task {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.80);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin: 9px 0;
+    box-shadow:
+        inset 1px 1px 3px rgba(15, 23, 42, 0.04),
+        inset -1px -1px 3px rgba(255, 255, 255, 0.90);
+    color: var(--text-primary);
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-right: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.badge.mistral    { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+.badge.openrouter { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+.badge.gemini     { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
+
+.label {
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.secs { color: var(--text-muted); font-size: 0.8rem; margin-left: 6px; }
+.divider { border-top: 1px solid rgba(255, 255, 255, 0.50); margin: 16px 0; }
+
+pre {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-radius: 16px !important;
+    padding: 1.2rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+}
+
+code {
+    font-family: 'Consolas', 'Fira Code', 'Courier New', monospace !important;
+}
+
+/* Beautiful Frosted Glass Tables */
+table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 1.2rem 0 !important;
+    font-size: 0.92rem !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+}
+
+th, td {
+    padding: 0.8rem 1.1rem !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    line-height: 1.5 !important;
+}
+
+th {
+    background: rgba(2, 132, 199, 0.18) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 0.02em !important;
+}
+
+tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.35) !important;
+}
+
+tr:nth-child(odd) td {
+    background: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ---------- Input Bar: Aligned Directly Under the Chat Box Pane ---------- */
+[data-testid="stBottom"] {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: calc(320px + 4rem) !important;
+    right: 2.2rem !important;
+    width: calc(100vw - 320px - 6.2rem) !important;
+    background: transparent !important;
+    z-index: 999 !important;
+    display: flex !important;
+    justify-content: stretch !important;
+    pointer-events: none !important;
+}
+
+[data-testid="stBottom"] > div {
+    background: transparent !important;
+    width: 100% !important;
+    display: flex !important;
+}
+
+/* Spans the exact width of the chat box above it */
+[data-testid="stBottomBlockContainer"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 1.2rem 0 !important;
+    pointer-events: auto !important;
+}
+
+[data-testid="stChatInput"] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.32) 100%) !important;
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 16px !important;  /* Less round, sleek modern rectangle */
+    box-shadow: 0 12px 28px rgba(8, 47, 73, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.40) !important;
+    outline: none !important;
+    transition: all 0.25s ease;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.45) 100%) !important;
+    border-color: rgba(2, 132, 199, 0.50) !important;
+    box-shadow:
+        0 0 0 3px rgba(2, 132, 199, 0.18),
+        0 14px 34px rgba(8, 47, 73, 0.14),
+        inset 0 1px 0 #ffffff !important;
+}
+
+[data-testid="stChatInput"] div[data-baseweb="textarea"],
+[data-testid="stChatInput"] div[data-baseweb="base-input"],
+[data-testid="stChatInput"] > div {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: var(--text-primary) !important;
+    font-size: 1rem;
+    font-weight: 500;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+    color: var(--text-secondary) !important;
+}
+
+/* Tactile Neumorphic Send Button */
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+    box-shadow:
+        0 4px 10px rgba(2, 132, 199, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.40) !important;
+    transition: all 0.2s ease !important;
+}
+[data-testid="stChatInput"] button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.45) !important;
+}
