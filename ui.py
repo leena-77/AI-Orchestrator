@@ -91,8 +91,9 @@ def render_response_content(tasks, results):
 
 def render_turn(turn):
     with st.chat_message("user"):
-        st.write(turn["user"])
+        st.markdown(f'<div class="msg-user">{html.escape(turn["user"])}</div>', unsafe_allow_html=True)
     with st.chat_message("assistant"):
+        st.markdown('<div class="msg-assistant"></div>', unsafe_allow_html=True)
         render_response_content(turn["tasks"], turn["results"])
 
 

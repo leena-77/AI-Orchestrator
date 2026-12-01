@@ -449,9 +449,12 @@ div[data-testid="stColumn"]:nth-child(1) .stButton {
     font-weight: 700;
 }
 
-/* ---------- Chat Messages: Frosted Neumorphic Bubbles ---------- */
+/* ---------- Chat Messages: Frosted Glass Cards & Bubbles ---------- */
 [data-testid="stChatMessage"] [data-testid^="chatAvatarIcon"],
-[data-testid="stChatMessage"] > div:first-child {
+[data-testid="stChatMessage"] [data-testid*="Avatar" i],
+[data-testid="stChatMessage"] [data-testid*="avatar" i],
+[data-testid="stChatMessage"] .stChatMessageAvatar,
+[data-testid="stChatMessage"] > div:first-child:has(img, svg, [role="img"]) {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
@@ -459,12 +462,69 @@ div[data-testid="stColumn"]:nth-child(1) .stButton {
     padding: 0 !important;
 }
 
-/* Assistant response: Translucent frosted card expanding to full chat width */
-[data-testid="stChatMessage"]:not(:has([data-testid="chatAvatarIcon-user"])) {
-    background: rgba(255, 255, 255, 0.55) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.70) !important;
+/* User query: Right-aligned compact bubble hugging the text cleanly with deep oceanic glass */
+[data-testid="stChatMessage"]:has(.msg-user),
+[data-testid="stChatMessage"]:has([data-testid*="user" i]),
+[data-testid="stChatMessage"]:has([aria-label*="user" i]) {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.90) 0%, rgba(3, 105, 161, 0.95) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-radius: 18px 18px 4px 18px !important;
+    width: fit-content !important;
+    max-width: min(680px, 75%) !important;
+    min-width: 0 !important;
+    margin: 0.6rem 0 0.6rem auto !important;
+    padding: 0.7rem 1.4rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+    box-shadow:
+        0 8px 24px rgba(2, 132, 199, 0.30),
+        inset 0 1px 1px rgba(255, 255, 255, 0.60) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Eliminate all extra Streamlit inner padding/margins inside user bubble */
+[data-testid="stChatMessage"]:has(.msg-user) [data-testid="stChatMessageContent"],
+[data-testid="stChatMessage"]:has(.msg-user) [data-testid="stElementContainer"],
+[data-testid="stChatMessage"]:has(.msg-user) [data-testid="stMarkdownContainer"],
+[data-testid="stChatMessage"]:has([data-testid*="user" i]) [data-testid="stChatMessageContent"],
+[data-testid="stChatMessage"]:has([data-testid*="user" i]) [data-testid="stElementContainer"],
+[data-testid="stChatMessage"]:has([data-testid*="user" i]) [data-testid="stMarkdownContainer"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: fit-content !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+[data-testid="stChatMessage"]:has(.msg-user) .msg-user,
+[data-testid="stChatMessage"]:has(.msg-user) p,
+[data-testid="stChatMessage"]:has(.msg-user) span,
+[data-testid="stChatMessage"]:has([data-testid*="user" i]) p,
+[data-testid="stChatMessage"]:has([data-testid*="user" i]) span {
+    color: #ffffff !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.45 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+/* Helper assistant marker */
+.msg-assistant {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+}
+
+/* Assistant response: Translucent frosted glass card expanding to full chat width */
+[data-testid="stChatMessage"]:not(:has(.msg-user)):not(:has([data-testid*="user" i])):not(:has([aria-label*="user" i])) {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.16) 100%) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
     border-radius: 20px 20px 20px 4px !important;
     padding: 1.5rem 2rem !important;
     margin: 0.8rem 0 !important;
@@ -473,51 +533,9 @@ div[data-testid="stColumn"]:nth-child(1) .stButton {
     min-width: 0 !important;
     box-sizing: border-box !important;
     box-shadow:
-        0 8px 24px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
-}
-
-/* User query: Right-aligned compact bubble hugging the text cleanly */
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) {
-    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(3, 105, 161, 0.95) 100%) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border-radius: 18px 18px 4px 18px !important;
-    width: fit-content !important;
-    max-width: min(720px, 75%) !important;
-    min-width: 0 !important;
-    margin: 0.5rem 0 0.5rem auto !important;
-    padding: 0.6rem 1.3rem !important;
-    border: 1px solid rgba(255, 255, 255, 0.45) !important;
-    box-shadow:
-        0 6px 18px rgba(2, 132, 199, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.40) !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-/* Eliminate all extra Streamlit inner padding/margins inside user bubble */
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stChatMessageContent"],
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stElementContainer"],
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) [data-testid="stMarkdownContainer"] {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: fit-content !important;
-    display: flex !important;
-    align-items: center !important;
-}
-
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) p,
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) span,
-[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) li {
-    color: #ffffff !important;
-    font-size: 0.95rem !important;
-    font-weight: 500 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    line-height: 1.4 !important;
-    display: inline-block !important;
-    vertical-align: middle !important;
+        0 10px 30px rgba(8, 47, 73, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.90),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.20) !important;
 }
 
 [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li {

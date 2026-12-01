@@ -1,4 +1,5 @@
 """Entry point: streamlit run app.py   (only wires the modules together)"""
+import html
 from pathlib import Path
 
 import streamlit as st
@@ -52,9 +53,10 @@ with right:
 
     if user_input:
         with st.chat_message("user"):
-            st.write(user_input)
+            st.markdown(f'<div class="msg-user">{html.escape(user_input)}</div>', unsafe_allow_html=True)
         scroll_chat()
         with st.chat_message("assistant"):
+            st.markdown('<div class="msg-assistant"></div>', unsafe_allow_html=True)
             try:
                 with st.spinner("Orchestrating across models..."):
                     tasks, results = run(registry, user_input, warn=st.warning)
